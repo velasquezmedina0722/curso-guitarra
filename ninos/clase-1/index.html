@@ -15,7 +15,7 @@ button{font:800 clamp(22px,3.5vh,36px) Lexend,system-ui,sans-serif;border:0;bord
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}button:focus-visible{outline:5px solid var(--b);outline-offset:4px}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:84px;height:84px;border-radius:50%;padding:0;font-size:44px;background:var(--soft);color:var(--ink);box-shadow:none}#prev{left:14px}#next{right:14px;background:var(--r);color:#fff}
 .row{display:flex;gap:2vw;align-items:center;justify-content:center;flex-wrap:wrap}
-svg{max-width:100%;height:auto}.big{font-size:clamp(90px,22vh,240px);font-weight:800;line-height:1}
+svg{max-width:100%;height:auto}.big{font-size:clamp(70px,16vh,180px);font-weight:800;line-height:1}
 #stars{font-size:clamp(30px,5vh,54px);min-height:1.2em}
 .msg{font-size:clamp(24px,4vh,42px);font-weight:800;min-height:1.3em}
 .str{display:flex;flex-direction:column;gap:2.2vh;width:min(1100px,90vw)}
@@ -95,8 +95,8 @@ $('ga').onclick=()=>ans(0);$('gb').onclick=()=>ans(5);
 /* 3 dedos */
 $('fg').innerHTML=[1,2,3,4].map(n=>`<button class="fing" data-f="${n}" style="background:${C[n-1]}">${n}</button>`).join('');
 $('fg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.f;pluck(52+n*2);show(n)};
-const show=n=>{$('fb').textContent=['','☝️ 1','✌️ 2','🤟 3','🖖 4'][n];$('fb').style.color=C[n-1];$('fb').classList.remove('pop');void $('fb').offsetWidth;$('fb').classList.add('pop')};
-$('fq').onclick=()=>{const n=1+Math.floor(Math.random()*4);show(n);$('fb').textContent='Dedo '+n+'!';pluck(52+n*2)};
+const show=n=>{$('fb').textContent=['','Índice','Medio','Anular','Meñique'][n];$('fb').style.color=C[n-1];$('fb').classList.remove('pop');void $('fb').offsetWidth;$('fb').classList.add('pop')};
+$('fq').onclick=()=>{const n=1+Math.floor(Math.random()*4);show(n);pluck(52+n*2)};
 /* 4 palmas */
 const R=[[1,1,1,1],[1,1,0,1],[1,0,1,1,1,0,1,0]];
 function rit(k){const p=R[k],n=p.length,dt=n==8?.3:.6;$('cl').innerHTML=p.map(x=>`<div class="clap">${x?'👏':'·'}</div>`).join('');au();const t0=ac.currentTime+.2;
