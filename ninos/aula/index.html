@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula de niños — Guitarra Roca de Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1d1f;--card:#fff6e0;--red:#e4572e;--teal:#2a9d8f;--on:#ffffff;--line:#00000022}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h2{font-size:28px;margin:28px 0 12px}h3{font-size:19px}
+a{color:inherit}.wrap{max-width:1000px;margin:auto;padding:0 max(16px,3vw)}
+header{background:#fff;color:#111;border-bottom:1px solid #00000022}.logo{filter:invert(1);width:44px;height:44px;vertical-align:middle;margin-right:10px;border-radius:50%}header .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+header h1{font-size:21px}header h1 a{text-decoration:none}header small{display:block;font-weight:400;font-size:14px;opacity:.8}
+button,input,textarea,select{font:500 16px Lexend,system-ui,sans-serif}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+header button{border-color:currentColor;color:inherit}button.go{background:var(--ink);color:var(--bg)}button:disabled{opacity:.5;cursor:default}
+button.rec{background:var(--red);border-color:var(--red);color:#fff}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:90px}label{display:block;font-weight:500;margin:12px 0 4px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}.tabs button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.msg{min-height:1.5em;margin-top:10px;font-weight:500}.err{color:var(--red)}
+.muted{opacity:.75;font-size:15px}.pill{font-size:14px;padding:2px 10px;border-radius:99px;background:var(--teal);color:var(--on)}.pill.w{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+#login{max-width:440px;margin:40px auto}
+audio{width:100%;margin-top:10px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="wrap"><h1><img class="logo" src="../../logo.png" alt="Roca de Vida"><a href="../">Guitarra para niños<small>Ministerio de Alabanza · Roca de Vida</small></a></h1><div class="row" id="who" hidden><span id="nm"></span><button id="out">Salir</button></div></div></header>
+<main class="wrap">
+
+<section id="login" class="card">
+<div class="tabs" style="margin:0 0 6px"><button data-m="in" aria-current="true">Ingresar</button><button data-m="up">Crear cuenta (invitados)</button><button data-m="rs">Olvidé mi contraseña</button></div>
+<button type="button" id="gg" style="width:100%;display:flex;gap:10px;justify-content:center;align-items:center;background:#fff;color:#1f1f1f;border-color:#bbb;margin:10px 0 4px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button><p class="muted" style="text-align:center;margin:8px 0 0">o con tu correo</p>
+<p class="muted" style="margin:10px 0 0">Esta aula es solo para las familias que el profesor invitó. Papá o mamá entra con el correo que le dio al profesor.</p>
+<form id="lf">
+<div id="fn" hidden><label for="nombre">Nombre de papá o mamá</label><input id="nombre" autocomplete="name"></div>
+<label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="email">
+<div id="fp"><label for="pass">Contraseña</label><input id="pass" type="password" minlength="6" autocomplete="current-password"></div>
+<div class="row" style="margin-top:16px"><button class="go" id="lb">Ingresar</button></div>
+<p class="msg" id="lm" aria-live="polite"></p></form>
+<form id="nf" hidden><h3>Nueva contraseña</h3><label for="np">Escribe tu nueva contraseña</label><input id="np" type="password" minlength="6" required autocomplete="new-password"><div class="row" style="margin-top:16px"><button class="go">Guardar</button></div><p class="msg" id="nm2"></p></form>
+</section>
+
+<section id="app" hidden>
+<div class="tabs" id="tabs"><button data-v="inicio" aria-current="true">Inicio</button><button data-v="clases">Clases</button><button data-v="tareas">Tareas</button><button data-v="panel" id="tpanel" hidden>Panel del profesor</button></div>
+<div id="v-inicio"><h2>Avisos</h2><div id="anuncios"></div></div>
+<div id="v-clases" hidden><h2>Clases</h2><div id="clases"></div></div>
+<div id="v-tareas" hidden><h2>Tareas</h2><p class="muted" style="margin-bottom:12px">Papá o mamá: graben a su niño tocando (máximo 2 minutos) y entréguenlo aquí. ¡Cada tarea gana estrellas!</p><div id="tareas"></div></div>
+<div id="v-panel" hidden>
+<h2>Entregas</h2><div class="card" style="overflow-x:auto"><table><thead><tr><th>Alumno</th><th>Tarea</th><th>Audio</th><th>Nota y comentario</th></tr></thead><tbody id="ent"></tbody></table></div>
+<h2>Familias invitadas</h2><div class="card"><h3>Invitar una familia</h3><label for="ie">Correo de papá o mamá</label><input id="ie" type="email"><label for="in">Nombre del niño y edad</label><input id="in" placeholder="Ej.: Sofía (6 años) — mamá Ana"><div class="row" style="margin-top:12px"><button class="go" id="ib">Invitar</button></div><p class="msg" id="im"></p></div><div class="card" id="ins"></div>
+<h2>Publicar</h2>
+<div class="card"><h3>Nuevo aviso</h3><label for="at">Título</label><input id="at"><label for="ab">Texto</label><textarea id="ab"></textarea><div class="row" style="margin-top:12px"><button class="go" id="ap">Publicar aviso</button></div></div>
+<div class="card"><h3>Nueva tarea</h3><label for="tt">Título</label><input id="tt"><label for="td">Instrucciones</label><textarea id="td"></textarea><label for="tf">Fecha de entrega</label><input id="tf" type="date"><div class="row" style="margin-top:12px"><button class="go" id="tp">Publicar tarea</button></div><p class="msg" id="pm"></p></div>
+</div>
+</section>
+</main>
+<script>
+const CURSO='ninos', MAXS=120, MAXB=15*1024*1024;
+const CLASES=[{n:1,t:'¡Hola, guitarra!',d:'Cuerda gorda y flaquita, dedos de colores, el ritmo con palmas y el primer acorde: Mi menor.',u:'../clase-1/'}];
+const sb=supabase.createClient('https://mhtxvdngkotgltbgzjop.supabase.co','sb_publishable_6sqbPKkM9Izb3KmYQ6JwQA_KCXr9a9O');
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha=d=>d?new Date(d+(d.length==10?'T12:00':'')).toLocaleDateString('es-PA',{day:'numeric',month:'long'}):'';
+let U=null,P=null,mode='in';
+
+/* ---- ingreso ---- */
+document.querySelectorAll('#login .tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#login .tabs button').forEach(x=>x.setAttribute('aria-current',x==b));$('fn').hidden=mode!='up';$('fp').hidden=mode=='rs';$('pass').required=mode!='rs';$('pass').autocomplete=mode=='up'?'new-password':'current-password';$('lb').textContent={in:'Ingresar',up:'Crear cuenta',rs:'Enviar enlace'}[mode];$('lm').textContent=''});
+$('lf').onsubmit=async e=>{e.preventDefault();const em=$('email').value.trim().toLowerCase(),pw=$('pass').value,m=$('lm');m.className='msg';m.textContent='Un momento…';$('lb').disabled=true;let r;
+ try{if(mode=='in')r=await sb.auth.signInWithPassword({email:em,password:pw});
+ else if(mode=='up'){const nombre=$('nombre').value.trim();if(nombre.length<3){m.className='msg err';m.textContent='Escribe tu nombre completo.';return}
+  r=await sb.auth.signUp({email:em,password:pw,options:{data:{nombre,curso:CURSO},emailRedirectTo:location.origin+location.pathname}});
+  if(!r.error&&!r.data.session){m.textContent='Cuenta creada. Revisa tu correo y confirma con el enlace que te llegó; luego ingresa.';return}}
+ else{r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(!r.error){m.textContent='Te enviamos un enlace a tu correo para cambiar la contraseña.';return}}
+ if(r.error){m.className='msg err';m.textContent=traduce(r.error.message)}else m.textContent=''}
+ finally{$('lb').disabled=false}};
+const traduce=t=>/Invalid login/i.test(t)?'Correo o contraseña incorrectos.':/not confirmed/i.test(t)?'Primero confirma tu correo con el enlace que te enviamos.':/no está autorizado|Database error/i.test(t)?'Este correo no está invitado. Pídele al profesor que lo agregue.':/already registered/i.test(t)?'Ese correo ya tiene cuenta: usa «Ingresar».':/at least 6/i.test(t)?'La contraseña debe tener al menos 6 caracteres.':/rate limit/i.test(t)?'Demasiados intentos. Espera unos minutos.':t;
+$('nf').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.updateUser({password:$('np').value});$('nm2').textContent=r.error?traduce(r.error.message):'Contraseña cambiada.';if(!r.error){$('nf').hidden=true;$('lf').hidden=false;entrar()}};
+$('gg').onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error){$('lm').className='msg err';$('lm').textContent=/not enabled|provider/i.test(r.error.message)?'El ingreso con Google todavía no está activado. Usa tu correo.':r.error.message}};
+$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){$('login').hidden=false;$('app').hidden=true;$('lf').hidden=true;$('nf').hidden=false;return}if(ev=='SIGNED_IN'&&!U&&$('nf').hidden)setTimeout(entrar,0)});
+async function entrar(){const{data:{user}}=await sb.auth.getUser();if(!user)return;U=user;
+ const{data:p}=await sb.from('perfiles').select('nombre,rol').eq('id',user.id).maybeSingle();P=p||{nombre:user.email,rol:'estudiante'};
+ const{data:ax}=await sb.from('acceso').select('curso,nombre').eq('email',user.email.toLowerCase()).maybeSingle();
+ if(P.rol!='docente'&&(!ax||ax.curso!=CURSO)){$('lm').className='msg err';$('lm').textContent='Este correo no está invitado al aula de niños. Pídele al profesor que lo agregue.';await sb.auth.signOut();U=null;return}
+ $('nm').textContent=(ax&&ax.nombre)||P.nombre||user.email;$('who').hidden=false;$('login').hidden=true;$('app').hidden=false;$('tpanel').hidden=P.rol!='docente';cargar()}
+
+/* ---- vistas ---- */
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-current',x==b));['inicio','clases','tareas','panel'].forEach(v=>$('v-'+v).hidden=v!=b.dataset.v);if(b.dataset.v=='panel')panel()};
+async function cargar(){
+ const{data:an}=await sb.from('anuncios').select('*').eq('curso',CURSO).order('creado',{ascending:false});
+ $('anuncios').innerHTML=(an||[]).map(a=>`<div class="card"><div class="row sp"><h3>${esc(a.titulo)}</h3><span class="muted">${fecha(a.creado.slice(0,10))}</span></div><p style="margin-top:8px;white-space:pre-line">${esc(a.cuerpo)}</p></div>`).join('')||'<p>Sin avisos todavía.</p>';
+ $('clases').innerHTML=CLASES.map(c=>`<div class="card row sp"><div><h3>Clase ${c.n} · ${esc(c.t)}</h3><p class="muted">${esc(c.d)}</p></div><a href="${c.u}"><button class="go">Abrir</button></a></div>`).join('');
+ tareas()}
+async function tareas(){
+ const[{data:ts},{data:es}]=await Promise.all([sb.from('tareas').select('*').eq('curso',CURSO).order('fecha_entrega'),sb.from('entregas').select('*').eq('user_id',U.id)]);
+ $('tareas').innerHTML=(ts||[]).map(t=>{const e=(es||[]).find(x=>x.tarea_id==t.id);return`<div class="card" data-t="${t.id}"><div class="row sp"><h3>${esc(t.titulo)}</h3>${e?(e.calificacion!=null?`<span class="pill" style="font-size:20px">${'⭐'.repeat(Math.max(1,Math.min(3,e.calificacion)))}</span>`:'<span class="pill">Entregada</span>'):`<span class="pill w">Entrega: ${fecha(t.fecha_entrega)}</span>`}</div>
+ <p style="margin-top:8px;white-space:pre-line">${esc(t.descripcion)}</p>
+ ${e?`<p class="muted" style="margin-top:10px">Tu entrega: ${esc(e.nombre_archivo)}${e.comentario?' · '+esc(e.comentario):''}</p><audio controls preload="none" data-a="${esc(e.archivo)}"></audio>${e.retro?`<p style="margin-top:8px"><b>Mensaje del profesor:</b> ${esc(e.retro)}</p>`:''}${e.calificacion==null?`<div class="row" style="margin-top:10px"><button data-del="${e.id}" data-f="${esc(e.archivo)}">Borrar y volver a entregar</button></div>`:''}`
+ :`<div class="row" style="margin-top:12px"><button class="rec" data-rec>● Grabar audio</button><span class="muted">o</span><label style="margin:0"><input type="file" accept="audio/*" data-file style="width:auto"></label></div><audio controls hidden data-prev></audio><label>Comentario (opcional)</label><input data-com maxlength="300"><div class="row" style="margin-top:12px"><button class="go" data-send disabled>Entregar</button></div>`}<p class="msg" data-m></p></div>`}).join('')||'<p>No hay tareas todavía.</p>';
+ document.querySelectorAll('#tareas audio[data-a]').forEach(firmar)}
+async function firmar(a){const{data}=await sb.storage.from('entregas').createSignedUrl(a.dataset.a,3600);if(data)a.src=data.signedUrl}
+
+/* grabación y envío */
+const blobs={};let MR=null;
+$('tareas').onclick=async e=>{const c=e.target.closest('[data-t]');if(!c)return;const id=c.dataset.t,m=c.querySelector('[data-m]');
+ if(e.target.matches('[data-rec]')){const b=e.target;if(MR){MR.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];MR=new MediaRecorder(st);MR.ondataavailable=x=>ch.push(x.data);let s=0;const iv=setInterval(()=>{s++;b.textContent=`■ Detener (${s}s)`;if(s>=MAXS)MR.stop()},1000);
+   MR.onstop=()=>{clearInterval(iv);st.getTracks().forEach(t=>t.stop());const bl=new Blob(ch,{type:MR.mimeType});MR=null;b.textContent='● Grabar de nuevo';listo(c,bl,'grabacion.'+(bl.type.includes('mp4')?'m4a':'webm'))};MR.start();b.textContent='■ Detener (0s)';m.textContent='Grabando…'}
+  catch(err){m.className='msg err';m.textContent='No se pudo usar el micrófono. Revisa el permiso del navegador o sube un archivo.'}}
+ if(e.target.matches('[data-send]')){const x=blobs[id];if(!x)return;e.target.disabled=true;m.className='msg';m.textContent='Subiendo…';
+  const path=`${U.id}/ninos-${id}-${Date.now()}.${x.name.split('.').pop()}`;
+  let r=await sb.storage.from('entregas').upload(path,x.blob,{contentType:x.blob.type||'audio/webm'});
+  if(!r.error)r=await sb.from('entregas').insert({tarea_id:id,archivo:path,nombre_archivo:x.name,comentario:c.querySelector('[data-com]').value.trim()||null});
+  if(r.error){m.className='msg err';m.textContent='No se pudo entregar: '+r.error.message;e.target.disabled=false}else tareas()}
+ if(e.target.matches('[data-del]')){if(!confirm('¿Borrar tu entrega para subir otra?'))return;await sb.storage.from('entregas').remove([e.target.dataset.f]);await sb.from('entregas').delete().eq('id',e.target.dataset.del);tareas()}};
+$('tareas').onchange=e=>{if(!e.target.matches('[data-file]'))return;const f=e.target.files[0],c=e.target.closest('[data-t]');if(f)listo(c,f,f.name)};
+function listo(c,blob,name){const m=c.querySelector('[data-m]');if(blob.size>MAXB){m.className='msg err';m.textContent='El audio pesa más de 15 MB. Graba uno más corto (máx. 2 minutos).';return}
+ blobs[c.dataset.t]={blob,name};const a=c.querySelector('[data-prev]');a.src=URL.createObjectURL(blob);a.hidden=false;c.querySelector('[data-send]').disabled=false;m.className='msg';m.textContent='Escúchalo y, si te gusta, pulsa «Entregar».'}
+
+/* panel del profesor */
+async function panel(){
+ const{data:ts}=await sb.from('tareas').select('id,titulo,puntos').eq('curso',CURSO);const ids=(ts||[]).map(t=>t.id);
+ const[{data:es},{data:pf},{data:ac}]=await Promise.all([ids.length?sb.from('entregas').select('*').in('tarea_id',ids).order('creado',{ascending:false}):{data:[]},sb.from('perfiles').select('id,email,nombre'),sb.from('acceso').select('email,nombre,creado').eq('curso',CURSO).order('creado')]);
+ const nom=id=>{const p=(pf||[]).find(x=>x.id==id);return p?(p.nombre||p.email):'—'},tt=id=>(ts||[]).find(t=>t.id==id);
+ $('ent').innerHTML=(es||[]).map(e=>`<tr data-e="${e.id}"><td>${esc(nom(e.user_id))}<div class="muted">${new Date(e.creado).toLocaleString('es-PA',{dateStyle:'short',timeStyle:'short'})}</div></td><td>${esc(tt(e.tarea_id)?.titulo)}${e.comentario?`<div class="muted">«${esc(e.comentario)}»</div>`:''}</td><td style="min-width:220px"><audio controls preload="none" data-a="${esc(e.archivo)}"></audio></td><td style="min-width:220px"><select data-n style="width:150px"><option value="">Estrellas…</option>${[1,2,3].map(n=>`<option value="${n}" ${e.calificacion==n?'selected':''}>${'⭐'.repeat(n)}</option>`).join('')}</select><textarea data-r placeholder="Mensaje de ánimo para el niño" style="min-height:60px;margin-top:6px">${esc(e.retro)}</textarea><button data-g style="margin-top:6px">Guardar</button><span class="muted" data-ok></span></td></tr>`).join('')||'<tr><td colspan="4">Sin entregas todavía.</td></tr>';
+ document.querySelectorAll('#ent audio').forEach(firmar);
+ $('ins').innerHTML=(ac||[]).length?`<p style="margin-bottom:8px"><b>${ac.length}</b> familias</p>`+ac.map(a=>`<div class="row sp" style="border-top:1px solid var(--line);padding:6px 0"><span>${esc(a.nombre||'—')}</span><span class="muted">${esc(a.email)}</span></div>`).join(''):'<p>Todavía no hay familias invitadas.</p>'}
+$('ent').onclick=async e=>{if(!e.target.matches('[data-g]'))return;const tr=e.target.closest('tr'),n=tr.querySelector('[data-n]').value;const r=await sb.from('entregas').update({calificacion:n===''?null:+n,retro:tr.querySelector('[data-r]').value.trim()||null,estado:n===''?'entregada':'calificada',actualizado:new Date().toISOString()}).eq('id',tr.dataset.e);tr.querySelector('[data-ok]').textContent=r.error?' Error: '+r.error.message:' Guardado'};
+$('ib').onclick=async()=>{const em=$('ie').value.trim().toLowerCase(),nm=$('in').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)||!nm){$('im').textContent='Pon el correo y el nombre del niño.';return}const r=await sb.from('acceso').insert({email:em,nombre:nm,rol:'estudiante',curso:CURSO});$('im').textContent=r.error?(/duplicate/.test(r.error.message)?'Ese correo ya está registrado en otro curso.':r.error.message):'Familia invitada: ya pueden crear su cuenta con ese correo.';if(!r.error){$('ie').value=$('in').value='';panel()}};
+$('ap').onclick=async()=>{const t=$('at').value.trim();if(!t)return;const r=await sb.from('anuncios').insert({titulo:t,cuerpo:$('ab').value.trim(),curso:CURSO});$('pm').textContent=r.error?r.error.message:'Aviso publicado.';if(!r.error){$('at').value=$('ab').value='';cargar()}};
+$('tp').onclick=async()=>{const t=$('tt').value.trim();if(!t||!$('tf').value){$('pm').textContent='Pon título y fecha.';return}const r=await sb.from('tareas').insert({titulo:t,descripcion:$('td').value.trim(),fecha_entrega:$('tf').value,puntos:3,formato:'archivo',curso:CURSO});$('pm').textContent=r.error?r.error.message:'Tarea publicada.';if(!r.error){$('tt').value=$('td').value='';cargar()}};
+
+entrar();
+</script></body></html>

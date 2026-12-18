@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 1 niños · ¡Hola, guitarra! — Roca de Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d1f;--r:#e4572e;--o:#f4a261;--g:#2a9d8f;--b:#3a86ff;--y:#ffd166;--soft:#fff6e0}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#fff;color:var(--ink);font:600 22px/1.3 Lexend,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;padding:10px 22px;border-bottom:1px solid #0001}header img{width:52px;height:52px;filter:invert(1)}header a{color:inherit;text-decoration:none;font-size:18px;font-weight:400;opacity:.7}
+#dots{margin-left:auto;display:flex;gap:10px}#dots i{width:18px;height:18px;border-radius:50%;background:#ddd}#dots i.on{background:var(--r);transform:scale(1.3)}#dots i.done{background:var(--g)}
+main{flex:1;position:relative;min-height:0}
+.step{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:2vh 110px;text-align:center}.step.on{display:flex}
+h1{font-size:clamp(40px,7vh,84px);margin:0;font-weight:800;line-height:1.05}h1 em{font-style:normal;color:var(--r)}
+p{margin:0;font-size:clamp(20px,3.2vh,32px);font-weight:400}
+button{font:800 clamp(22px,3.5vh,36px) Lexend,system-ui,sans-serif;border:0;border-radius:24px;padding:.5em 1.1em;cursor:pointer;color:#fff;background:var(--ink);box-shadow:0 6px 0 #0003;transition:transform .08s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}button:focus-visible{outline:5px solid var(--b);outline-offset:4px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:84px;height:84px;border-radius:50%;padding:0;font-size:44px;background:var(--soft);color:var(--ink);box-shadow:none}#prev{left:14px}#next{right:14px;background:var(--r);color:#fff}
+.row{display:flex;gap:2vw;align-items:center;justify-content:center;flex-wrap:wrap}
+svg{max-width:100%;height:auto}.big{font-size:clamp(90px,22vh,240px);font-weight:800;line-height:1}
+#stars{font-size:clamp(30px,5vh,54px);min-height:1.2em}
+.msg{font-size:clamp(24px,4vh,42px);font-weight:800;min-height:1.3em}
+.str{display:flex;flex-direction:column;gap:2.2vh;width:min(1100px,90vw)}
+.str button{display:flex;align-items:center;gap:20px;background:#fff;color:var(--ink);box-shadow:none;padding:4px 0;border-radius:12px}.str button i{flex:1;display:block;border-radius:99px;background:#c9a46a}.str button span{width:3.5em;text-align:left}.str button.hit i{background:var(--y)}
+.fing{width:clamp(110px,17vh,190px);height:clamp(110px,17vh,190px);border-radius:50%;font-size:clamp(60px,10vh,110px);padding:0}
+.clap{width:clamp(70px,11vh,120px);height:clamp(70px,11vh,120px);border-radius:50%;background:#eee;display:grid;place-items:center;font-size:clamp(36px,6vh,64px)}.clap.on{background:var(--y);transform:scale(1.15)}
+.beat{width:clamp(80px,13vh,140px);height:clamp(80px,13vh,140px);border-radius:50%;background:#eee;display:grid;place-items:center;font-size:clamp(44px,8vh,90px);font-weight:800}.beat.on{background:var(--g);color:#fff;transform:scale(1.15)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}.pop{animation:pop .5s}
+@media(max-width:700px){.step{padding:2vh 16px 110px}.nav{top:auto;bottom:12px;transform:none}}
+</style></head><body>
+<header><img src="../../logo.png" alt="Roca de Vida"><a href="../">← Guitarra para niños</a><div id="dots"></div></header>
+<main>
+
+<section class="step"><h1>¡Hola, <em>guitarra</em>!</h1>
+<svg viewBox="0 0 900 360" style="width:min(1000px,88vw)" id="gtr" role="img" aria-label="Guitarra">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4a261"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs>
+<g data-p="mastil" style="cursor:pointer"><path d="M150 150L130 122L20 116Q10 180 20 244L130 238L150 210Z" fill="#6b3a1d"/><rect x="150" y="146" width="420" height="68" fill="#7a4a24"/></g>
+<g data-p="cuerpo" style="cursor:pointer"><path d="M540 180C536 90 585 66 650 70C705 74 720 100 755 96C805 90 828 30 890 36C960 44 975 115 975 180C975 245 960 316 890 324C828 330 805 270 755 264C720 260 705 286 650 290C585 294 536 270 540 180Z" fill="url(#w)" transform="scale(.9) translate(30 20)" stroke="#1d1d1f" stroke-width="4"/><circle cx="660" cy="180" r="48" fill="#1d1d1f"/></g>
+<g data-p="cuerdas" style="cursor:pointer">${''}</g>
+</svg>
+<p id="gp">Toca la guitarra 👆</p></section>
+
+<section class="step"><h1>Cuerda <em>gorda</em> y cuerda <em style="color:var(--b)">flaquita</em></h1>
+<div class="str" id="str"></div>
+<div class="row"><button id="gq" style="background:var(--g)">🎲 ¡Adivina!</button><button id="ga" style="background:var(--r)" hidden>Gorda</button><button id="gb" style="background:var(--b)" hidden>Flaquita</button></div>
+<div class="msg" id="gm"></div><div id="stars"></div></section>
+
+<section class="step"><h1>Los dedos de <em>colores</em></h1>
+<div class="row" id="fg"></div>
+<div class="row"><button id="fq" style="background:var(--g)">🎲 ¡Muéstrame un dedo!</button></div>
+<div class="big pop" id="fb" style="min-height:1em"></div></section>
+
+<section class="step"><h1>¡A <em>aplaudir</em>! 👏</h1><p>Escucha… y repite con tus palmas</p>
+<div class="row" id="cl"></div>
+<div class="row"><button id="c1" style="background:var(--o)">Ritmo 1</button><button id="c2" style="background:var(--g)">Ritmo 2</button><button id="c3" style="background:var(--b)">Ritmo 3</button></div></section>
+
+<section class="step"><h1>Mi primer acorde: <em>Mi menor</em></h1>
+<div class="row"><svg viewBox="0 0 220 240" style="height:min(46vh,420px)" id="em"></svg>
+<div style="display:flex;flex-direction:column;gap:2vh;align-items:center"><p>Dedo <b style="color:var(--o)">2</b> y dedo <b style="color:var(--g)">3</b><br>en el traste 2</p><button id="es" style="background:var(--r);font-size:clamp(30px,5vh,52px)">🎸 ¡Rasguea!</button></div></div></section>
+
+<section class="step"><h1>¡Todos <em>juntos</em>!</h1><p>Mi menor, cuatro veces: 1, 2, 3, 4</p>
+<div class="row" id="bt"></div>
+<div class="row"><button id="tj" style="background:var(--g)">▶ ¡Empezar!</button><label style="font-size:22px;font-weight:400">Lento <input type="range" id="tv" min="50" max="100" value="60" style="width:180px;vertical-align:middle;accent-color:var(--g)"> Rápido</label></div></section>
+
+<section class="step"><div class="big pop">⭐⭐⭐</div><h1>¡Lo <em>lograste</em>!</h1>
+<p>Hoy aprendiste: cuerda gorda y flaquita, los dedos de colores,<br>el ritmo con palmas y el acorde <b>Mi menor</b>.</p>
+<div style="background:var(--soft);border-radius:24px;padding:2vh 3vw;max-width:900px"><p><b>Tarea con papá o mamá:</b> 10 minutos al día tocando Mi menor 1-2-3-4.<br>Graben un audio cortito y súbanlo al <b>Aula de niños</b>. ¡Ganas estrellas! ⭐</p></div></section>
+</main>
+<button class="nav" id="prev" aria-label="Anterior">◀</button><button class="nav" id="next" aria-label="Siguiente">▶</button>
+
+<script>{
+const $=i=>document.getElementById(i),C=['#e4572e','#f4a261','#2a9d8f','#3a86ff'];
+/* sonido */
+let ac,bus;const cache={};
+function au(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}if(ac.state!='running')ac.resume()}
+function pluck(m,t,v=.6){au();if(!cache[m]){const r=ac.sampleRate,f=440*2**((m-69)/12),p=r/f-.5,N=Math.floor(p),fr=p-N,L=Math.floor(r*2.6),b=ac.createBuffer(1,L,r),d=b.getChannelData(0);let last=0;
+for(let i=0;i<=N+1;i++){last=.5*last+.5*(Math.random()*2-1);d[i]=last}const g=i=>d[i]*(1-fr)+(i?d[i-1]:0)*fr;for(let i=N+2;i<L;i++)d[i]=.9965*.5*(g(i-N)+g(i-N-1));
+let mx=0;for(const x of d)mx=Math.max(mx,Math.abs(x));for(let i=0;i<L;i++)d[i]*=Math.min(1,(L-i)/4000)/mx;cache[m]=b}
+const s=ac.createBufferSource(),g=ac.createGain();s.buffer=cache[m];g.gain.value=v;s.connect(g).connect(bus);s.start(t||ac.currentTime)}
+const strum=(ms,t,v=.35)=>{au();ms.forEach((m,i)=>pluck(m,(t||ac.currentTime)+i*.025,v))};
+function clap(t){au();t=t||ac.currentTime;const L=ac.sampleRate*.15,b=ac.createBuffer(1,L,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(L/9));const s=ac.createBufferSource(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;s.buffer=b;s.connect(f).connect(bus);s.start(t)}
+function ding(){au();[72,76,79,84].forEach((m,i)=>pluck(m,ac.currentTime+i*.09,.35))}
+const OP=[40,45,50,55,59,64],EM=[40,47,52,55,59,64];
+const later=(ms,f)=>setTimeout(f,ms);
+
+/* 1 guitarra */
+{let h='';for(let i=0;i<6;i++)h+=`<path d="M22 ${150+i*12} L870 ${148+i*13}" stroke="#f1e3c6" stroke-width="${5-i*.6}"/>`;
+ const g=document.querySelector('#gtr [data-p=cuerdas]');g.innerHTML=`<rect x="20" y="140" width="860" height="80" fill="transparent"/>`+h;
+ const T={mastil:'¡El mástil! Aquí van tus dedos 🖐️',cuerpo:'¡La caja! Por aquí sale el sonido 🔊',cuerdas:'¡Las cuerdas! Son 6 🎶'};
+ $('gtr').onclick=e=>{const k=e.target.closest('[data-p]')?.dataset.p;if(!k)return;$('gp').textContent=T[k];$('gp').classList.remove('pop');void $('gp').offsetWidth;$('gp').classList.add('pop');strum(EM)}}
+/* 2 cuerdas */
+$('str').innerHTML=[5,4,3,2,1,0].map(s=>`<button data-s="${s}"><span style="color:${s==0?'var(--r)':s==5?'var(--b)':'inherit'}">${s==0?'Gorda':s==5?'Flaquita':''}</span><i style="height:${4+(5-s)*3.2}px"></i></button>`).join('');
+let gq=null,st=0;$('str').onclick=e=>{const b=e.target.closest('button');if(!b)return;pluck(OP[+b.dataset.s]);b.classList.add('hit');later(500,()=>b.classList.remove('hit'))};
+$('gq').onclick=()=>{gq=Math.random()<.5?0:5;pluck(OP[gq]);$('ga').hidden=$('gb').hidden=false;$('gm').textContent='¿Cuál sonó? 👂';$('gq').textContent='🔁 Otra vez'};
+const ans=k=>{if(gq==null)return;if(k==gq){st++;$('gm').textContent='¡Muy bien! 🎉';$('stars').textContent='⭐'.repeat(Math.min(st,10));ding();gq=null;$('gq').textContent='🎲 ¡Otra!'}else $('gm').textContent='Uy… ¡escucha otra vez! 👂'};
+$('ga').onclick=()=>ans(0);$('gb').onclick=()=>ans(5);
+/* 3 dedos */
+$('fg').innerHTML=[1,2,3,4].map(n=>`<button class="fing" data-f="${n}" style="background:${C[n-1]}">${n}</button>`).join('');
+$('fg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.f;pluck(52+n*2);show(n)};
+const show=n=>{$('fb').textContent=['','☝️ 1','✌️ 2','🤟 3','🖖 4'][n];$('fb').style.color=C[n-1];$('fb').classList.remove('pop');void $('fb').offsetWidth;$('fb').classList.add('pop')};
+$('fq').onclick=()=>{const n=1+Math.floor(Math.random()*4);show(n);$('fb').textContent='Dedo '+n+'!';pluck(52+n*2)};
+/* 4 palmas */
+const R=[[1,1,1,1],[1,1,0,1],[1,0,1,1,1,0,1,0]];
+function rit(k){const p=R[k],n=p.length,dt=n==8?.3:.6;$('cl').innerHTML=p.map(x=>`<div class="clap">${x?'👏':'·'}</div>`).join('');au();const t0=ac.currentTime+.2;
+ p.forEach((x,i)=>{if(x)clap(t0+i*dt);later((t0-ac.currentTime+i*dt)*1000,()=>[...$('cl').children].forEach((c,j)=>c.classList.toggle('on',j==i)))});later((t0-ac.currentTime+n*dt)*1000,()=>[...$('cl').children].forEach(c=>c.classList.remove('on')))}
+$('c1').onclick=()=>rit(0);$('c2').onclick=()=>rit(1);$('c3').onclick=()=>rit(2);rit.length;
+/* 5 Mi menor */
+{let h='<rect x="30" y="30" width="160" height="8" fill="#1d1d1f"/>';for(let f=1;f<4;f++)h+=`<line x1="34" x2="186" y1="${34+f*60}" y2="${34+f*60}" stroke="#1d1d1f" stroke-width="3"/>`;
+ for(let s=0;s<6;s++){const x=35+s*30;h+=`<line x1="${x}" x2="${x}" y1="34" y2="214" stroke="#1d1d1f" stroke-width="${4-s*.4}"/><circle cx="${x}" cy="16" r="9" fill="none" stroke="#1d1d1f" stroke-width="3"/>`}
+ h=h.replace(/<circle cx="65" cy="16"[^>]*\/>|<circle cx="95" cy="16"[^>]*\/>/g,'');
+ h+=`<circle cx="65" cy="124" r="22" fill="${C[1]}"/><text x="65" y="133" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Lexend">2</text><circle cx="95" cy="124" r="22" fill="${C[2]}"/><text x="95" y="133" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Lexend">3</text>`;$('em').innerHTML=h}
+$('es').onclick=()=>strum(EM);
+/* 6 juntos */
+$('bt').innerHTML=[1,2,3,4].map(n=>`<div class="beat">${n}</div>`).join('');let TJ=null;
+$('tj').onclick=()=>{if(TJ){clearInterval(TJ);TJ=null;$('tj').textContent='▶ ¡Empezar!';[...$('bt').children].forEach(c=>c.classList.remove('on'));return}au();let i=0;const step=()=>{const k=i%4;[...$('bt').children].forEach((c,j)=>c.classList.toggle('on',j==k));strum(EM,0,k?.3:.42);i++;if(i==16){clearInterval(TJ);TJ=null;$('tj').textContent='🔁 ¡Otra vez!';later(500,()=>{[...$('bt').children].forEach(c=>c.classList.remove('on'));ding()})}};
+ step();TJ=setInterval(step,60000/+$('tv').value);$('tj').textContent='⏹ Parar'};
+/* navegación */
+const S=[...document.querySelectorAll('.step')];$('dots').innerHTML=S.map(()=>'<i></i>').join('');let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(S.length-1,i));if(TJ)$('tj').click();S.forEach((s,j)=>s.classList.toggle('on',j==cur));[...$('dots').children].forEach((d,j)=>{d.className=j==cur?'on':j<cur?'done':''});$('prev').style.visibility=cur?'visible':'hidden';$('next').style.visibility=cur<S.length-1?'visible':'hidden';if(cur==S.length-1)ding()};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='PageDown')go(cur+1);if(e.key=='ArrowLeft'||e.key=='PageUp')go(cur-1)});go(0);
+}</script></body></html>
