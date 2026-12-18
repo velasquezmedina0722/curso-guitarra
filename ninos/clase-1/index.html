@@ -30,7 +30,7 @@ svg{max-width:100%;height:auto}.big{font-size:clamp(90px,22vh,240px);font-weight
 <main>
 
 <section class="step"><h1>¡Hola, <em>guitarra</em>!</h1>
-<svg viewBox="0 0 900 360" style="width:min(1000px,88vw)" id="gtr" role="img" aria-label="Guitarra">
+<svg viewBox="0 0 900 360" style="width:min(900px,74vw)" id="gtr" role="img" aria-label="Guitarra">
 <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4a261"/><stop offset="1" stop-color="#d9822b"/></linearGradient></defs>
 <g data-p="mastil" style="cursor:pointer"><path d="M150 150L130 122L20 116Q10 180 20 244L130 238L150 210Z" fill="#6b3a1d"/><rect x="150" y="146" width="420" height="68" fill="#7a4a24"/></g>
 <g data-p="cuerpo" style="cursor:pointer"><path d="M540 180C536 90 585 66 650 70C705 74 720 100 755 96C805 90 828 30 890 36C960 44 975 115 975 180C975 245 960 316 890 324C828 330 805 270 755 264C720 260 705 286 650 290C585 294 536 270 540 180Z" fill="url(#w)" transform="scale(.9) translate(30 20)" stroke="#1d1d1f" stroke-width="4"/><circle cx="660" cy="180" r="48" fill="#1d1d1f"/></g>
@@ -106,7 +106,7 @@ $('c1').onclick=()=>rit(0);$('c2').onclick=()=>rit(1);$('c3').onclick=()=>rit(2)
 {let h='<rect x="30" y="30" width="160" height="8" fill="#1d1d1f"/>';for(let f=1;f<4;f++)h+=`<line x1="34" x2="186" y1="${34+f*60}" y2="${34+f*60}" stroke="#1d1d1f" stroke-width="3"/>`;
  for(let s=0;s<6;s++){const x=35+s*30;h+=`<line x1="${x}" x2="${x}" y1="34" y2="214" stroke="#1d1d1f" stroke-width="${4-s*.4}"/><circle cx="${x}" cy="16" r="9" fill="none" stroke="#1d1d1f" stroke-width="3"/>`}
  h=h.replace(/<circle cx="65" cy="16"[^>]*\/>|<circle cx="95" cy="16"[^>]*\/>/g,'');
- h+=`<circle cx="65" cy="124" r="22" fill="${C[1]}"/><text x="65" y="133" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Lexend">2</text><circle cx="95" cy="124" r="22" fill="${C[2]}"/><text x="95" y="133" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Lexend">3</text>`;$('em').innerHTML=h}
+ h+=`<circle cx="65" cy="124" r="15" fill="${C[1]}"/><text x="65" y="133" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Lexend">2</text><circle cx="95" cy="124" r="15" fill="${C[2]}"/><text x="95" y="133" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Lexend">3</text>`;$('em').innerHTML=h}
 $('es').onclick=()=>strum(EM);
 /* 6 juntos */
 $('bt').innerHTML=[1,2,3,4].map(n=>`<div class="beat">${n}</div>`).join('');let TJ=null;
