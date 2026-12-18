@@ -3,7 +3,7 @@
 <title>Clase 1 · Guitarra básica — Roca de Vida</title>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f4f4f4;--card:#1b1b1b;--red:#ffffff;--teal:#9a9a9a;--on:#0b0b0b;--line:#ffffff22}
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--card:#f2f2f2;--red:#111111;--teal:#555555;--on:#ffffff;--line:#00000022}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}h3{font-size:20px;line-height:1.25}
@@ -18,10 +18,10 @@ ol,ul{padding-left:1.3em}li{margin:6px 0}svg{display:block;width:100%;height:aut
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:#000;color:#f4f4f4;border-bottom:1px solid #ffffff22}.logo{width:44px;height:44px;vertical-align:middle;margin-right:10px;border-radius:50%}header .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:10px}
+header{background:#fff;color:#111;border-bottom:1px solid #00000022}.logo{filter:invert(1);width:44px;height:44px;vertical-align:middle;margin-right:10px;border-radius:50%}header .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:10px}
 header h1{font-size:22px}header h1 a{color:inherit;text-decoration:none;font-weight:400;opacity:.8}header button{border-color:currentColor;color:inherit}#clock{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-nav{display:flex;gap:4px;padding-bottom:12px}nav button{flex:1 0 auto;border:0;background:#ffffff14;color:#f4f4f4;text-align:left;line-height:1.25;border-radius:8px}
-nav button small{display:block;font-size:13px;font-weight:400}nav button[aria-current=true]{background:#f4f4f4;color:#0b0b0b}nav button.now{box-shadow:inset 0 -5px var(--red)}
+nav{display:flex;gap:4px;padding-bottom:12px}nav button{flex:1 0 auto;border:0;background:#0000000d;color:#111;text-align:left;line-height:1.25;border-radius:8px}
+nav button small{display:block;font-size:13px;font-weight:400}nav button[aria-current=true]{background:#111;color:#fff}nav button.now{box-shadow:inset 0 -5px var(--red)}
 </style>
 <header><div class="wrap top"><h1><img class="logo" src="../logo.png" alt="Roca de Vida"><a href="../">← Curso RDV</a> · Clase 1: Guitarra básica</h1><div class="row"><span id="clock">00:00</span><span id="should">de 60 min</span><button id="tgo">Iniciar clase</button><button id="trs">Reiniciar</button></div></div>
 <nav class="wrap scroll" id="nav" aria-label="Bloques de la clase"></nav></header>
@@ -48,7 +48,7 @@ nav button small{display:block;font-size:13px;font-weight:400}nav button[aria-cu
 <div class="row" style="margin-bottom:14px"><label>Tónica <select id="sk"></select></label><label>Nombres <select id="sl"><option value="es">Do Re Mi</option><option value="en">C D E</option><option value="deg">Grados 1 a 7</option><option value="fin">Dedos</option></select></label><button class="go" id="sp">Reproducir</button><button id="sr">Empezar reto</button></div>
 <div id="fm"></div><div class="row" style="margin-bottom:8px"><div class="row" id="sv"></div><p class="msg" id="sm" aria-live="polite"></p></div>
 <div id="sb" class="scroll"></div>
-<div class="two"><div class="card"><h3>Ruta para 20 minutos</h3><ol><li><b>5 min.</b> «Una cuerda»: contar tonos y semitonos con los ojos.</li><li><b>8 min.</b> «Primera posición»: Do mayor subiendo y bajando.</li><li><b>4 min.</b> Cantar cada nota mientras se toca.</li><li><b>3 min.</b> Reto: el alumno toca la escala en pantalla.</li></ol></div><div class="card"><h3>Para explicar</h3><ul><li>La <b>tónica</b> (en blanco) da nombre a la escala y suena a reposo.</li><li>Los semitonos caen siempre entre <b>3 y 4</b>, y entre <b>7 y 8</b>.</li><li>El «Patrón móvil» no usa cuerdas al aire: muévelo y cambias de tonalidad.</li></ul></div></div></section>
+<div class="two"><div class="card"><h3>Ruta para 20 minutos</h3><ol><li><b>5 min.</b> «Una cuerda»: contar tonos y semitonos con los ojos.</li><li><b>8 min.</b> «Primera posición»: Do mayor subiendo y bajando.</li><li><b>4 min.</b> Cantar cada nota mientras se toca.</li><li><b>3 min.</b> Reto: el alumno toca la escala en pantalla.</li></ol></div><div class="card"><h3>Para explicar</h3><ul><li>La <b>tónica</b> (en negro) da nombre a la escala y suena a reposo.</li><li>Los semitonos caen siempre entre <b>3 y 4</b>, y entre <b>7 y 8</b>.</li><li>El «Patrón móvil» no usa cuerdas al aire: muévelo y cambias de tonalidad.</li></ul></div></div></section>
 
 <section id="acordes" hidden><h2>De la escala a los acordes</h2><p class="lead">Toma una nota de la escala, salta una, toma otra, salta una, toma otra: 1, 3 y 5. Así nacen estos cuatro acordes de Sol mayor. Tócalos para oírlos.</p>
 <style>#cb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}#cb button{background:var(--card);border:4px solid transparent;border-radius:14px;padding:14px;text-align:center}#cb button.hit{border-color:var(--teal)}#cb svg{max-width:210px;margin:auto}#cb strong{font-size:21px}#cb span{display:block;font-size:15px;font-weight:400}</style>
@@ -94,7 +94,7 @@ function board(el,dots,onTap){const F=15,X=f=>f?100+(f-.5)*66:66,Y=s=>30+(5-s)*3
 for(const f of[3,5,7,9,15])h+=`<circle cx="${X(f)}" cy="125" r="9" fill="#e9d3b0" opacity=".5"/>`;h+=`<circle cx="${X(12)}" cy="87" r="9" fill="#e9d3b0" opacity=".5"/><circle cx="${X(12)}" cy="163" r="9" fill="#e9d3b0" opacity=".5"/><rect x="94" y="10" width="8" height="230" fill="#fff3d6"/>`;
 for(let f=1;f<=F;f++)h+=`<rect x="${98+f*66}" y="10" width="4" height="230" fill="#c9c3b8"/><text x="${X(f)}" y="259" text-anchor="middle" font-size="16" fill="var(--ink)">${f}</text>`;
 for(let s=0;s<6;s++)h+=`<line x1="94" x2="1096" y1="${Y(s)}" y2="${Y(s)}" stroke="#f1d9a8" stroke-width="${5-s*.7}"/><text x="4" y="${Y(s)+6}" font-size="16" fill="var(--ink)">${6-s}ª</text>`;
-dots.forEach((d,i)=>{h+=`<g data-i="${i}"><circle cx="${X(d.f)}" cy="${Y(d.s)}" r="18" fill="${d.r?'#ffffff':'#8a8a8a'}" stroke="#0b0b0b" stroke-width="2"/><text x="${X(d.f)}" y="${Y(d.s)+5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="${d.r?'#0b0b0b':'#0b0b0b'}">${d.l}</text></g>`});
+dots.forEach((d,i)=>{h+=`<g data-i="${i}"><circle cx="${X(d.f)}" cy="${Y(d.s)}" r="18" fill="${d.r?'#111111':'#d4d4d4'}" stroke="#0b0b0b" stroke-width="2"/><text x="${X(d.f)}" y="${Y(d.s)+5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="${d.r?'#ffffff':'#111111'}">${d.l}</text></g>`});
 for(let s=0;s<6;s++)for(let f=0;f<=F;f++)h+=`<rect data-s="${s}" data-f="${f}" x="${f?100+(f-1)*66:34}" y="${Y(s)-19}" width="${f?66:60}" height="38" fill="transparent" style="cursor:pointer"/>`;
 const sc=el.scrollLeft;el.innerHTML=h+'</svg>';el.scrollLeft=sc;el.onclick=e=>{const c=e.target.closest('[data-s]');if(!c)return;const s=+c.dataset.s,f=+c.dataset.f;pluck(OP[s]+f);onTap?.(OP[s]+f)}}
 const lit=(el,i)=>el.querySelectorAll('[data-i]').forEach(g=>{const c=g.querySelector('circle'),on=i!=null&&g.dataset.i==i;c.setAttribute('stroke',on?'#ffffff':'#0b0b0b');c.setAttribute('stroke-width',on?8:2)});
