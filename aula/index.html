@@ -4,11 +4,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffc93c,#2a0f12);--ink:light-dark(#2b0d10,#ffeccb);--card:light-dark(#fff,#3c191d);--red:light-dark(#c2182b,#e2394a);--teal:light-dark(#00727a,#39c2c4);--on:light-dark(#fff,#1c0a0c);--line:light-dark(#2b0d1022,#ffeccb22)}
+:root{color-scheme:dark;--bg:#0b0b0b;--ink:#f4f4f4;--card:#1b1b1b;--red:#ffffff;--teal:#9a9a9a;--on:#0b0b0b;--line:#ffffff22}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif}
 h1,h2,h3,p{margin:0}h2{font-size:28px;margin:28px 0 12px}h3{font-size:19px}
 a{color:inherit}.wrap{max-width:1000px;margin:auto;padding:0 max(16px,3vw)}
-header{background:var(--ink);color:var(--bg)}header .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+header{background:#000;color:#f4f4f4;border-bottom:1px solid #ffffff22}.logo{width:44px;height:44px;vertical-align:middle;margin-right:10px;border-radius:50%}header .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
 header h1{font-size:21px}header h1 a{text-decoration:none}header small{display:block;font-weight:400;font-size:14px;opacity:.8}
 button,input,textarea,select{font:500 16px Lexend,system-ui,sans-serif}
 button{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
@@ -26,11 +26,12 @@ textarea{min-height:90px}label{display:block;font-weight:500;margin:12px 0 4px}
 audio{width:100%;margin-top:10px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
 [hidden]{display:none!important}
 </style></head><body>
-<header><div class="wrap"><h1><a href="../">Curso de guitarra<small>Ministerio de Alabanza · Roca de Vida</small></a></h1><div class="row" id="who" hidden><span id="nm"></span><button id="out">Salir</button></div></div></header>
+<header><div class="wrap"><h1><img class="logo" src="../logo.png" alt="Roca de Vida"><a href="../">Curso de guitarra<small>Ministerio de Alabanza · Roca de Vida</small></a></h1><div class="row" id="who" hidden><span id="nm"></span><button id="out">Salir</button></div></div></header>
 <main class="wrap">
 
 <section id="login" class="card">
 <div class="tabs" style="margin:0 0 6px"><button data-m="in" aria-current="true">Ingresar</button><button data-m="up">Crear cuenta</button><button data-m="rs">Olvidé mi contraseña</button></div>
+<button type="button" id="gg" style="width:100%;display:flex;gap:10px;justify-content:center;align-items:center;background:#fff;color:#1f1f1f;border-color:#fff;margin:10px 0 4px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuar con Google</button><p class="muted" style="text-align:center;margin:8px 0 0">o con tu correo</p>
 <form id="lf">
 <div id="fn" hidden><label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name"></div>
 <label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="email">
@@ -74,6 +75,7 @@ $('lf').onsubmit=async e=>{e.preventDefault();const em=$('email').value.trim().t
  finally{$('lb').disabled=false}};
 const traduce=t=>/Invalid login/i.test(t)?'Correo o contraseña incorrectos.':/not confirmed/i.test(t)?'Primero confirma tu correo con el enlace que te enviamos.':/already registered/i.test(t)?'Ese correo ya tiene cuenta: usa «Ingresar».':/at least 6/i.test(t)?'La contraseña debe tener al menos 6 caracteres.':/rate limit/i.test(t)?'Demasiados intentos. Espera unos minutos.':t;
 $('nf').onsubmit=async e=>{e.preventDefault();const r=await sb.auth.updateUser({password:$('np').value});$('nm2').textContent=r.error?traduce(r.error.message):'Contraseña cambiada.';if(!r.error){$('nf').hidden=true;$('lf').hidden=false;entrar()}};
+$('gg').onclick=async()=>{const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(r.error){$('lm').className='msg err';$('lm').textContent=/not enabled|provider/i.test(r.error.message)?'El ingreso con Google todavía no está activado. Usa tu correo.':r.error.message}};
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 sb.auth.onAuthStateChange((ev,s)=>{if(ev=='PASSWORD_RECOVERY'){$('login').hidden=false;$('app').hidden=true;$('lf').hidden=true;$('nf').hidden=false;return}if(ev=='SIGNED_IN'&&!U&&$('nf').hidden)setTimeout(entrar,0)});
 async function entrar(){const{data:{user}}=await sb.auth.getUser();if(!user)return;U=user;
