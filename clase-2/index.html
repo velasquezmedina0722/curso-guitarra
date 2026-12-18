@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase 2 · Rasgueos y cambios de acordes — Roca de Vida</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc93c,#2a0f12);--ink:light-dark(#2b0d10,#ffeccb);--card:light-dark(#fff,#3c191d);--red:light-dark(#c2182b,#e2394a);--teal:light-dark(#00727a,#39c2c4);--on:light-dark(#fff,#1c0a0c);--line:light-dark(#2b0d1033,#ffeccb33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}h3{font-size:20px;line-height:1.25}
+button,select{font:500 16px Lexend,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+select{background:var(--card)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.go{background:var(--ink);color:var(--bg)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--on)}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}.scroll{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+section{padding:18px 0 40px}section[hidden]{display:none}.card{background:var(--card);border-radius:14px;padding:20px}.lead{max-width:66ch;margin:10px 0 18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+ol,ul{padding-left:1.3em}li{margin:6px 0}svg{display:block;width:100%;height:auto}svg text{font-family:Lexend,system-ui,sans-serif}
+.msg{min-height:1.5em;font-weight:500}label{display:inline-flex;gap:8px;align-items:center}input[type=range]{accent-color:var(--teal);width:150px;height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal)}
+header{background:var(--ink);color:var(--bg)}header .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:10px}
+header h1{font-size:22px}header h1 a{color:inherit;text-decoration:none;font-weight:400;opacity:.8}header button{border-color:currentColor;color:inherit}#clock{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+nav{display:flex;gap:4px;padding-bottom:12px}nav button{flex:1 0 auto;border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);text-align:left;line-height:1.25;border-radius:8px}
+nav button small{display:block;font-size:13px;font-weight:400}nav button[aria-current=true]{background:var(--bg);color:var(--ink)}nav button.now{box-shadow:inset 0 -5px var(--red)}
+/* compases */
+.bar{display:grid;gap:6px;margin:6px 0}.bar div{background:var(--card);border-radius:10px;text-align:center;padding:8px 2px;border:3px solid transparent}
+.bar b{display:block;font-size:clamp(26px,5vw,44px);line-height:1}.bar span{font-size:14px}.bar .off b{opacity:.18}.bar .hit{border-color:var(--teal)}.bar .beat span{font-weight:700}
+.chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.chords button{background:var(--card);border:4px solid transparent;border-radius:14px;padding:10px;text-align:center}.chords button.hit{border-color:var(--teal)}.chords svg{max-width:150px;margin:auto}.chords strong{font-size:19px}
+.big{font-size:clamp(60px,12vw,120px);font-weight:700;line-height:1;text-align:center}.next{text-align:center;font-size:20px;opacity:.75}
+#metro{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--line)}#metro .wrap{padding-top:6px;padding-bottom:6px;justify-content:space-between}#beat{display:inline-flex;gap:6px}#beat i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}#beat i.on{background:var(--red)}
+#qz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}#qz .row{margin-top:10px}#qz button.ok{background:var(--teal);border-color:var(--teal);color:var(--on)}#qz button.no{text-decoration:line-through;opacity:.65}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap top"><h1><a href="../">← Curso RDV</a> · Clase 2: Rasgueos y cambios</h1><div class="row"><span id="clock">00:00</span><span id="should">de 60 min</span><button id="tgo">Iniciar clase</button><button id="trs">Reiniciar</button></div></div>
+<nav class="wrap scroll" id="nav" aria-label="Bloques de la clase"></nav></header>
+<main class="wrap">
+
+<section id="calentar"><h2>Calentamiento y repaso</h2><p class="lead">Antes de rasguear, revisa que los acordes de la Clase 1 suenen limpios. Toca cada acorde: si una cuerda no suena, ajusta ese dedo. Hoy sumamos La menor.</p>
+<div class="chords" id="cb"></div>
+<div class="two"><div class="card"><h3>Revisión cuerda por cuerda</h3><ol><li>Arma el acorde y toca cada cuerda por separado, de grave a aguda.</li><li>Si una suena apagada, apoya el dedo más en la punta.</li><li>Si zumba, acércalo al traste.</li><li>Recién entonces rasguea completo.</li></ol></div>
+<div class="card"><h3>La menor (Am)</h3><p style="margin-top:8px">Es la misma forma que Mi mayor, pero bajada una cuerda. Con Sol, Do, Re, Mi menor y La menor puedes tocar gran parte de las canciones de alabanza en Sol.</p></div></div></section>
+
+<section id="pulso" hidden><h2>El pulso: «1 y 2 y 3 y 4 y»</h2><p class="lead">La mano derecha nunca se detiene: baja en el número y sube en la «y», como un péndulo. Cuando una flecha no se toca, la mano igual pasa, pero sin rozar las cuerdas. Ese movimiento constante es el secreto de un ritmo firme.</p>
+<div class="row" style="margin-bottom:10px"><button class="go" id="pp">Contar en voz alta</button><span class="muted">Primero aplaude en los números; luego en todos.</span></div>
+<div class="bar" id="pb" style="grid-template-columns:repeat(8,1fr)"></div>
+<div class="two"><div class="card"><h3>Ejercicio en clase</h3><ol><li>Todos cuentan en voz alta con el metrónomo a 70.</li><li>Mano derecha en el aire: abajo en el número, arriba en la «y».</li><li>Sobre las cuerdas apagadas (mano izquierda tapando): solo ritmo.</li><li>Ahora con Sol: solo bajadas, en los números.</li></ol></div>
+<div class="card"><h3>Errores comunes</h3><ul><li><b>Se acelera:</b> cuenta en voz alta y baja la velocidad.</li><li><b>Mano rígida:</b> el movimiento sale de la muñeca, no del codo.</li><li><b>Púa que se cae:</b> agárrala más corta, pero relajada.</li></ul></div></div></section>
+
+<section id="patrones" hidden><h2>Patrones de rasgueo</h2><p class="lead">Elige un patrón y un acorde y escúchalo. ↓ = hacia abajo, ↑ = hacia arriba. Las flechas tenues son movimientos «en el aire».</p>
+<div class="row" style="margin-bottom:10px" id="pt"></div>
+<div class="row" style="margin-bottom:10px"><label>Acorde <select id="pc"></select></label><button class="go" id="pr">Reproducir</button><span class="muted" id="pinfo"></span></div>
+<div class="bar" id="sb"></div>
+<div class="two"><div class="card"><h3>Ruta para 20 minutos</h3><ol><li><b>4 min.</b> Patrón 1 con Sol: solo bajadas.</li><li><b>4 min.</b> Patrón 2: abajo-arriba sin parar.</li><li><b>8 min.</b> Patrón 3 «Alabanza»: decirlo en voz alta: «abajo, abajo-arriba, arriba-abajo-arriba».</li><li><b>4 min.</b> Patrón 4 en 6/8 para canciones de adoración lentas.</li></ol></div>
+<div class="card"><h3>Para el servicio</h3><ul><li>En la alabanza <b>la guitarra acompaña</b>: el volumen lo marca la voz.</li><li>Patrón 3 sirve para la mayoría de canciones rápidas y medias.</li><li>En adoración lenta, baja a negras o a arpegios suaves.</li><li>Escucha a la batería: tu bajada fuerte va con su bombo.</li></ul></div></div></section>
+
+<section id="cambios" hidden><h2>Cambios de acordes en un minuto</h2><p class="lead">Elige dos acordes y cambia entre ellos durante 60 segundos. Cada cambio completo cuenta uno. Anota tu marca: la meta es pasar de 30 cambios.</p>
+<div class="row" style="margin-bottom:14px"><label>De <select id="ca"></select></label><label>a <select id="cz"></select></label><button class="go" id="cgo">Empezar 60 s</button></div>
+<div class="card"><div class="row" style="justify-content:space-around"><div><div class="big" id="ct">60</div><p class="next">segundos</p></div><div><div class="big" id="cn">0</div><p class="next">cambios</p></div></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="go" id="cplus" style="min-width:220px;min-height:64px;font-size:20px" disabled>+1 cambio (Espacio)</button></div><p class="msg" id="cm" style="text-align:center;margin-top:10px" aria-live="polite"></p></div>
+<div class="two"><div class="card"><h3>Mis marcas</h3><div id="crec"></div></div><div class="card"><h3>Truco: dedos guía</h3><ul><li><b>Sol → Mi menor:</b> los dedos 2 y 3 bajan juntos.</li><li><b>Do → La menor:</b> los dedos 1 y 2 no se mueven; solo el 3.</li><li><b>Mi menor → Do:</b> el dedo 2 se queda en su traste.</li><li><b>Re → Sol:</b> mira primero el dedo que va a la 6ª cuerda.</li></ul></div></div></section>
+
+<section id="cancion" hidden><h2>Toquemos juntos</h2><p class="lead">Una progresión muy usada en la alabanza: Sol – Re – Mi menor – Do, con el patrón «Alabanza». Mira el acorde grande y prepárate con el siguiente antes de que llegue.</p>
+<div class="row" style="margin-bottom:10px"><label>Progresión <select id="gs"></select></label><button class="go" id="gp">Tocar juntos</button></div>
+<div class="card"><div class="big" id="gnow">Sol</div><p class="next" id="gnext">Luego: Re</p><div class="bar" id="gb" style="margin-top:12px"></div></div>
+<div class="two"><div class="card"><h3>Cómo practicarlo</h3><ol><li>Primera vuelta: solo una bajada por acorde.</li><li>Segunda: negras (patrón 1).</li><li>Tercera: patrón «Alabanza».</li><li>Cuando salga limpio, canta encima una canción que conozcas en Sol.</li></ol></div><div class="card"><h3>En el cifrado</h3><p style="margin-top:8px">En las hojas de RDV los acordes van sobre la letra. El cambio se hace justo en la sílaba donde aparece el acorde, no antes. Si el cambio no llega, toca la última «y» al aire mientras mueves los dedos.</p></div></div></section>
+
+<section id="repaso" hidden><h2>Repaso y tarea</h2><p class="lead">Cinco preguntas rápidas para cerrar.</p>
+<div id="qz"></div><div class="row" style="margin-top:16px"><h3 id="qs"></h3><button id="qr">Repetir</button></div>
+<div class="card" style="margin-top:16px"><h3>Tarea 2 (se entrega en el Aula como audio)</h3><ul><li><b>5 min al día.</b> Un minuto de cambios con cada par: Sol–Re, Do–La menor, Mi menor–Do.</li><li><b>10 min al día.</b> Sol – Re – Mi menor – Do con el patrón «Alabanza» a 70.</li><li><b>Entrega:</b> graba dos vueltas completas de la progresión con el patrón y súbelas en <a href="../aula/">el Aula</a>.</li></ul></div></section>
+</main>
+<div id="metro"><div class="wrap row"><div class="row"><button id="mp">Metrónomo</button><span id="beat"><i></i><i></i><i></i><i></i></span><label><input type="range" id="bpm" min="40" max="140" step="5" value="70" aria-label="Velocidad"><b id="bv"></b></label><label><input type="checkbox" id="ck" checked>Clic</label></div><div class="row"><button id="pv">Anterior</button><button id="nx" class="go">Siguiente</button></div></div></div>
+
+<script>{
+const $=i=>document.getElementById(i);
+const V=[['calentar','Repaso',8],['pulso','Pulso',10],['patrones','Patrones',20],['cambios','Cambios',10],['cancion','Juntos',7],['repaso','Repaso',5]];
+let S={bpm:70,ck:true,pat:2,ch:0,ca:0,cz:3,gs:0,rec:{},acc:0,t0:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('guitarra2')||'{}'),{acc:0,t0:0})}catch(e){}
+const save=()=>{try{localStorage.setItem('guitarra2',JSON.stringify(S))}catch(e){}};
+
+/* sonido */
+let ac,bus;const cache={};
+function au(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.connect(ac.destination)}if(ac.state!='running')ac.resume()}
+function pluck(m,t,v=.6){au();if(!cache[m]){const r=ac.sampleRate,f=440*2**((m-69)/12),p=r/f-.5,N=Math.floor(p),fr=p-N,L=Math.floor(r*2.6),b=ac.createBuffer(1,L,r),d=b.getChannelData(0);let last=0;
+for(let i=0;i<=N+1;i++){last=.5*last+.5*(Math.random()*2-1);d[i]=last}
+const g=(i)=>d[i]*(1-fr)+(i?d[i-1]:0)*fr;for(let i=N+2;i<L;i++)d[i]=.9965*.5*(g(i-N)+g(i-N-1));
+let mx=0;for(const x of d)mx=Math.max(mx,Math.abs(x));for(let i=0;i<L;i++)d[i]*=Math.min(1,(L-i)/4000)/mx;cache[m]=b}
+const s=ac.createBufferSource(),g=ac.createGain();s.buffer=cache[m];g.gain.value=v;s.connect(g).connect(bus);s.start(t||ac.currentTime)}
+function click(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1500:1000;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(bus);o.start(t);o.stop(t+.06)}
+const strum=(ms,t,v=.32,gap=.022)=>{au();ms.forEach((m,i)=>pluck(m,(t||ac.currentTime)+i*gap,v))};
+
+/* secuenciador: sub = subdivisiones por pulso, bar = pulsos por compás */
+let Q=null;
+function stop(){if(!Q)return;clearInterval(Q.iv);Q.tm.forEach(clearTimeout);const q=Q;Q=null;q.btn.textContent=q.txt;q.btn.setAttribute('aria-pressed',false);q.step(null);document.querySelectorAll('#beat i').forEach(x=>x.classList.remove('on'))}
+function play(btn,steps,step,sub=1,acc=4){const same=Q&&Q.btn==btn;stop();if(same)return;au();const q=Q={btn,txt:btn.textContent,step,i:0,t:ac.currentTime+.15,tm:[]};btn.textContent='Detener';btn.setAttribute('aria-pressed',true);
+const tick=()=>{if(q.t<ac.currentTime-.5)q.t=ac.currentTime+.05;while(q.t<ac.currentTime+.15){const i=q.i++,s=steps[i%steps.length],t=q.t;if(s&&s.f)s.f(t);if((S.ck||!s)&&i%sub==0)click(t,i%(acc*sub)==0);
+if(q.tm.length>60)q.tm.splice(0,30);q.tm.push(setTimeout(()=>{if(Q!=q)return;const b=Math.floor(i/sub)%4;document.querySelectorAll('#beat i').forEach((x,k)=>x.classList.toggle('on',k==b));step(i%steps.length)},(t-ac.currentTime)*1000));q.t+=60/S.bpm/sub}};tick();q.iv=setInterval(tick,25)}
+
+/* acordes */
+const OP=[40,45,50,55,59,64];
+const C=[['Sol','G',[3,2,0,0,0,3],[2,1,0,0,0,3]],['Do','C',[-1,3,2,0,1,0],[0,3,2,0,1,0]],['Re','D',[-1,-1,0,2,3,2],[0,0,0,1,3,2]],['Mi menor','Em',[0,2,2,0,0,0],[0,1,2,0,0,0]],['La menor','Am',[-1,0,2,2,1,0],[0,0,2,3,1,0]]];
+const notes=c=>C[c][2].map((f,s)=>f<0?null:OP[s]+f).filter(x=>x!=null);
+const down=(c,t,v=.34)=>strum(notes(c),t,v),up=(c,t)=>strum(notes(c).slice(-4).reverse(),t,.2,.016);
+function diag(c,w=150){let h=`<svg viewBox="0 0 200 205"><rect x="28" y="32" width="144" height="6" fill="var(--ink)"/>`;for(let f=1;f<5;f++)h+=`<line x1="30" x2="170" y1="${35+f*40}" y2="${35+f*40}" stroke="var(--ink)" stroke-width="2"/>`;
+C[c][2].forEach((f,s)=>{const x=30+s*28;h+=`<line x1="${x}" x2="${x}" y1="35" y2="195" stroke="var(--ink)" stroke-width="2"/>`;if(f<1)h+=`<text x="${x}" y="23" text-anchor="middle" font-size="18" fill="var(--ink)">${f?'×':'○'}</text>`});
+C[c][2].forEach((f,s)=>{const x=30+s*28;if(f>0)h+=`<circle cx="${x}" cy="${15+f*40}" r="13" fill="var(--red)"/><text x="${x}" y="${21+f*40}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on)">${C[c][3][s]}</text>`});return h+'</svg>'}
+$('cb').innerHTML=C.map((c,i)=>`<button data-k="${i}"><strong>${c[0]} (${c[1]})</strong>${diag(i)}</button>`).join('');
+$('cb').onclick=e=>{const b=e.target.closest('button');if(!b)return;down(+b.dataset.k);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),500)};
+const opts=C.map((c,i)=>`<option value="${i}">${c[0]} (${c[1]})</option>`).join('');['pc','ca','cz'].forEach(id=>$(id).innerHTML=opts);
+
+/* pulso */
+const CT=['1','y','2','y','3','y','4','y'];
+$('pb').innerHTML=CT.map((c,i)=>`<div class="${i%2?'':'beat'}"><b>${i%2?'↑':'↓'}</b><span>${c}</span></div>`).join('');
+$('pp').onclick=()=>play($('pp'),CT.map((c,i)=>({f:t=>{if(i%2==0)down(0,t,.3)}})),i=>[...$('pb').children].forEach((d,k)=>d.classList.toggle('hit',k===i)),2);
+
+/* patrones: 1 = suena, 0 = en el aire */
+const PT=[['1 · Negras','↓ en cada número','4/4',[1,0,1,0,1,0,1,0],2,4],['2 · Corcheas','↓↑ sin parar','4/4',[1,1,1,1,1,1,1,1],2,4],['3 · Alabanza','↓ ↓↑ ↑↓↑','4/4',[1,0,1,1,0,1,1,1],2,4],['4 · Adoración 6/8','↓ ↓↑ ↓↑ (lento)','6/8',[1,0,1,1,1,1],3,2]];
+function drawP(){const p=PT[S.pat],n=p[3].length,lab=p[2]=='6/8'?['1','2','3','4','5','6']:CT;
+ $('pt').innerHTML=PT.map((x,i)=>`<button data-k="${i}" aria-pressed="${i==S.pat}">${x[0]}</button>`).join('');
+ $('sb').style.gridTemplateColumns=`repeat(${n},1fr)`;$('sb').innerHTML=p[3].map((on,i)=>`<div class="${on?'':'off'} ${i%p[4]?'':'beat'}"><b>${(p[2]=='6/8'?i%2==0:i%2==0)?'↓':'↑'}</b><span>${lab[i]}</span></div>`).join('');
+ $('pinfo').textContent=p[1]+' · '+p[2];$('pc').value=S.ch}
+$('pt').onclick=e=>{const b=e.target.closest('button');if(b){stop();S.pat=+b.dataset.k;drawP();save()}};$('pc').onchange=e=>{stop();S.ch=+e.target.value;save()};
+$('pr').onclick=()=>{const p=PT[S.pat];play($('pr'),p[3].map((on,i)=>({f:t=>{if(!on)return;const dn=i%2==0;dn?down(S.ch,t,i%p[4]==0?.38:.3):up(S.ch,t)}})),i=>[...$('sb').children].forEach((d,k)=>d.classList.toggle('hit',k===i)),p[4],p[2]=='6/8'?2:4)};
+
+/* cambios en un minuto */
+let CR=null;$('ca').value=S.ca;$('cz').value=S.cz;$('ca').onchange=e=>{S.ca=+e.target.value;save();recs()};$('cz').onchange=e=>{S.cz=+e.target.value;save();recs()};
+const key=()=>C[S.ca][1]+'–'+C[S.cz][1];
+function recs(){const r=Object.entries(S.rec);$('crec').innerHTML=r.length?'<ul>'+r.map(([k,v])=>`<li><b>${k}:</b> ${v} cambios</li>`).join('')+'</ul>':'<p style="margin-top:8px">Todavía sin marcas.</p>'}
+const endC=()=>{clearInterval(CR.iv);const n=CR.n,k=key(),prev=S.rec[k]||0;CR=null;$('cplus').disabled=true;$('cgo').textContent='Empezar 60 s';if(n>prev){S.rec[k]=n;save()}$('cm').textContent=n>prev?`¡Nueva marca en ${k}: ${n} cambios!`:`${n} cambios. Tu marca en ${k} es ${prev}.`;recs();au();click(ac.currentTime,true)};
+$('cgo').onclick=()=>{if(CR){endC();return}stop();au();CR={n:0,t:60};$('cn').textContent=0;$('ct').textContent=60;$('cplus').disabled=false;$('cgo').textContent='Terminar';$('cm').textContent=`¡Cambia entre ${C[S.ca][0]} y ${C[S.cz][0]}!`;CR.iv=setInterval(()=>{CR.t--;$('ct').textContent=CR.t;if(CR.t<=0)endC()},1000)};
+const plus=()=>{if(!CR)return;CR.n++;$('cn').textContent=CR.n;down(CR.n%2?S.cz:S.ca,0,.22)};$('cplus').onclick=plus;
+addEventListener('keydown',e=>{if(e.code=='Space'&&CR&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();plus()}});recs();
+
+/* toquemos juntos */
+const GS=[['Sol – Re – Mi menor – Do',[0,2,3,1]],['Sol – Do – Re – Sol',[0,1,2,0]],['Mi menor – Do – Sol – Re',[3,1,0,2]],['Do – Sol – La menor – Re',[1,0,4,2]]];
+$('gs').innerHTML=GS.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join('');$('gs').value=S.gs;$('gs').onchange=e=>{stop();S.gs=+e.target.value;save();showG(0)};
+const P3=PT[2][3];$('gb').style.gridTemplateColumns='repeat(8,1fr)';$('gb').innerHTML=P3.map((on,i)=>`<div class="${on?'':'off'} ${i%2?'':'beat'}"><b>${i%2?'↑':'↓'}</b><span>${CT[i]}</span></div>`).join('');
+function showG(k){const s=GS[S.gs][1];$('gnow').textContent=C[s[k%4]][0];$('gnext').textContent='Luego: '+C[s[(k+1)%4]][0]}showG(0);
+$('gp').onclick=()=>{const s=GS[S.gs][1],steps=[];s.forEach(c=>P3.forEach((on,i)=>steps.push({f:t=>{if(on)(i%2==0?down(c,t,i==0?.4:.3):up(c,t))}})));
+ play($('gp'),steps,i=>{if(i==null){showG(0);[...$('gb').children].forEach(d=>d.classList.remove('hit'));return}showG(Math.floor(i/8));[...$('gb').children].forEach((d,k)=>d.classList.toggle('hit',k===i%8))},2)};
+
+/* repaso */
+const QZ=[['¿Cuándo baja la mano en «1 y 2 y»?',['En la «y»','En los números','Solo en el 1'],1],['Si una flecha no suena, la mano…',['Se detiene','Igual pasa, en el aire','Toca más fuerte'],1],['El patrón «Alabanza» es…',['↓ ↓↑ ↑↓↑','↓↑↓↑↓↑↓↑','↓ ↓ ↓ ↓'],0],['De Do a La menor, ¿qué dedos se quedan?',['3 y 4','1 y 2','Ninguno'],1],['En la alabanza, ¿quién marca el volumen?',['La guitarra','La voz','El que toca más fuerte'],1]];let qa={};
+const score=()=>{const n=Object.keys(qa).length;$('qs').textContent=n?`${Object.values(qa).filter(Boolean).length} aciertos de ${n} respondidas`:'Sin responder todavía'};
+const drawQ=()=>{qa={};$('qz').innerHTML=QZ.map((q,i)=>`<div class="card"><h3>${q[0]}</h3><div class="row">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('');score()};drawQ();$('qr').onclick=drawQ;
+$('qz').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.q in qa)return;const q=b.dataset.q,r=QZ[q][2];qa[q]=b.dataset.o==r;b.classList.add(qa[q]?'ok':'no');b.parentNode.children[r].classList.add('ok');score()};
+
+/* metrónomo, navegación y reloj */
+const bv=()=>{$('bv').textContent=S.bpm+' bpm'};$('bpm').value=S.bpm;$('ck').checked=S.ck;bv();$('bpm').oninput=e=>{S.bpm=+e.target.value;bv();save()};$('ck').onchange=e=>{S.ck=e.target.checked;save()};$('mp').onclick=()=>play($('mp'),[null],()=>{});
+let a=0;$('nav').innerHTML=V.map(([k,n,m])=>{const s=`<button data-k="${k}">${n}<small>min ${a} a ${a+m}</small></button>`;a+=m;return s}).join('');
+let cur=0;const go=i=>{cur=Math.max(0,Math.min(5,i));stop();V.forEach(([k],j)=>{$(k).hidden=j!=cur;$('nav').children[j].setAttribute('aria-current',j==cur)});$('pv').disabled=!cur;$('nx').disabled=cur==5;scrollTo(0,0)};
+const to=i=>{i=Math.max(0,Math.min(5,i));if(location.hash=='#'+V[i][0])go(i);else location.hash=V[i][0]};const route=()=>go(Math.max(0,V.findIndex(v=>'#'+v[0]==location.hash)));addEventListener('hashchange',route);
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)to(V.findIndex(v=>v[0]==b.dataset.k))};$('pv').onclick=()=>to(cur-1);$('nx').onclick=()=>to(cur+1);
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key=='ArrowRight')to(cur+1);if(e.key=='ArrowLeft')to(cur-1)});
+const clk=()=>{const s=Math.floor((S.acc+(S.t0?Date.now()-S.t0:0))/1000),p=n=>String(n).padStart(2,'0');$('clock').textContent=p(Math.floor(s/60))+':'+p(s%60);let x=0,n=-1;V.forEach((v,i)=>{if(s>=x*60)n=i;x+=v[2]});const on=s>0&&s<3600;$('should').textContent=s>=3600?'Hora cumplida':on?'toca: '+V[n][1]:'de 60 min';[...$('nav').children].forEach((b,i)=>b.classList.toggle('now',on&&i==n));$('tgo').textContent=S.t0?'Pausar':s?'Continuar':'Iniciar clase'};
+$('tgo').onclick=()=>{if(S.t0){S.acc+=Date.now()-S.t0;S.t0=0}else S.t0=Date.now();clk()};$('trs').onclick=()=>{S.acc=S.t0=0;clk()};setInterval(clk,500);
+drawP();route();clk();
+}</script></body></html>
